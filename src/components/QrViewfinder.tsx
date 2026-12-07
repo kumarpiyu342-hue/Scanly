@@ -48,6 +48,16 @@ function playScanBeep() {
   }
 }
 
+function triggerScanHaptics() {
+  try {
+    if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+      navigator.vibrate(100);
+    }
+  } catch {
+    // Haptic feedback is best-effort on supported devices
+  }
+}
+
 export function QrViewfinder({
   onScanSuccess,
   onTriggerImageScan,
@@ -85,6 +95,7 @@ export function QrViewfinder({
     }
 
     lastScanRef.current = { text: decodedText, time: now };
+    triggerScanHaptics();
     if (soundEnabledRef.current) {
       playScanBeep();
     }

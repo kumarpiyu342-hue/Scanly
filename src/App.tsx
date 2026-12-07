@@ -67,6 +67,13 @@ function AppRoutes() {
       const fileScanner = new Html5Qrcode(GLOBAL_FILE_READER_ID, { verbose: false });
       const decodedText = await fileScanner.scanFile(file, false);
       fileScanner.clear();
+      try {
+        if (typeof navigator !== 'undefined' && typeof navigator.vibrate === 'function') {
+          navigator.vibrate(100);
+        }
+      } catch {
+        // Ignore unsupported vibration errors
+      }
       handleScanSuccess(decodedText);
       navigate('/');
     } catch {
