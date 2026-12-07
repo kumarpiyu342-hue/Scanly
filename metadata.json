@@ -1,0 +1,6 @@
+{
+  "name": "My QR Scanner",
+  "description": "Fast camera and image QR code scanner with instant UPI Pay Now, Link Kholo actions, and local scan history.",
+  "requestFramePermissions": ["camera"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
